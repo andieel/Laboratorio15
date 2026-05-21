@@ -1,0 +1,31 @@
+﻿@page "/lista"
+
+@using Laboratorio15.Models
+@using Laboratorio15.Data
+
+<h3>Listado de Animales</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Especie</th>
+            <th>Alimentación</th>
+            <th>Vida Máxima</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var animal in ZooData.Animales)
+        {
+            <tr>
+                <td>@animal.NombrePropio</td>
+                <td>@animal.Especie</td>
+                <td>@animal.TipoAlimentacion</td>
+                <td>@animal.TiempoMaximoVida</td>
+            </tr>
+        }
+
+    </tbody>
+</table>

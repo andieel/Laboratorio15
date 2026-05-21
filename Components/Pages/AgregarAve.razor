@@ -1,0 +1,51 @@
+﻿@page "/agregar-ave"
+
+@using Laboratorio15.Models
+@using Laboratorio15.Data
+<h3>Ingresar Ave</h3>
+
+<div class="mb-2">
+    <label>Nombre:</label>
+    <InputText @bind-Value="ave.NombrePropio" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>Especie:</label>
+    <InputText @bind-Value="ave.Especie" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>Tipo Alimentación:</label>
+    <InputText @bind-Value="ave.TipoAlimentacion" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>Tiempo máximo de vida:</label>
+    <InputNumber @bind-Value="ave.TiempoMaximoVida" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>¿Vuela?</label>
+    <InputCheckbox @bind-Value="ave.Vuela" />
+</div>
+
+<div class="mb-2">
+    <label>Período incubación:</label>
+    <InputNumber @bind-Value="ave.PeriodoIncubacion" class="form-control" />
+</div>
+
+<button class="btn btn-primary" @onclick="GuardarAve">
+    Guardar
+</button>
+
+@code {
+
+    Ave ave = new Ave();
+
+    void GuardarAve()
+    {
+        ZooData.Animales.Add(ave);
+
+        ave = new Ave();
+    }
+}

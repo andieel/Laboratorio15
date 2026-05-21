@@ -1,0 +1,52 @@
+﻿@page "/agregar-serpiente"
+
+@using Laboratorio15.Models
+@using Laboratorio15.Data
+
+<h3>Ingresar Serpiente</h3>
+
+<div class="mb-2">
+    <label>Nombre:</label>
+    <InputText @bind-Value="serpiente.NombrePropio" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>Especie:</label>
+    <InputText @bind-Value="serpiente.Especie" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>Tipo Alimentación:</label>
+    <InputText @bind-Value="serpiente.TipoAlimentacion" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>Tiempo máximo de vida:</label>
+    <InputNumber @bind-Value="serpiente.TiempoMaximoVida" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <label>¿Es venenosa?</label>
+    <InputCheckbox @bind-Value="serpiente.Venenosa" />
+</div>
+
+<div class="mb-2">
+    <label>Longitud máxima:</label>
+    <InputNumber @bind-Value="serpiente.LongitudMaxima" class="form-control" />
+</div>
+
+<button class="btn btn-success" @onclick="GuardarSerpiente">
+    Guardar
+</button>
+
+@code {
+
+    Serpiente serpiente = new Serpiente();
+
+    void GuardarSerpiente()
+    {
+        ZooData.Animales.Add(serpiente);
+
+        serpiente = new Serpiente();
+    }
+}
